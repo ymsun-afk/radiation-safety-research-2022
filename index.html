@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f4">
+  <meta name="description" content="2022 年 1 月版《科研、生产及其他》辐射安全考核题库，支持分章练习、模拟考试、错题和收藏。">
+  <title>科研、生产及其他｜辐射安全题练</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="bank.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <button class="brand plain" type="button" data-action="home"><span class="brand-icon" aria-hidden="true">☢</span><span>辐射安全题练</span></button>
+      <nav aria-label="主导航">
+        <button class="nav-button" type="button" data-action="home" id="nav-home">首页</button>
+        <button class="nav-button" type="button" data-action="wrong">错题本 <span id="nav-wrong" class="nav-count"></span></button>
+        <button class="nav-button" type="button" data-action="favorites">收藏 <span id="nav-favorites" class="nav-count"></span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell main" id="main" tabindex="-1">
+    <noscript>请启用浏览器的 JavaScript 以使用题库。</noscript>
+    <p>正在载入题库…</p>
+  </main>
+
+  <footer class="shell footer"><span>题目来源 · 生态环境部辐射源安全监管司《辐射安全考核试题》2022 年 1 月版</span><span>学习记录保存在当前浏览器</span></footer>
+
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <p class="sr-only" id="announcement" aria-live="polite"></p>
+
+  <template id="home-template">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-decoration" aria-hidden="true"><i></i><i></i><i></i><span>☢</span></div>
+      <div class="hero-content">
+        <p class="edition">2022 年 1 月版</p>
+        <h1 id="hero-title">科研、生产及其他<br>辐射安全专项题库</h1>
+        <p class="hero-description" id="hero-description"></p>
+        <div class="hero-actions">
+          <button class="button lime" type="button" data-action="practice" id="hero-practice">开始顺序练习 <span aria-hidden="true">→</span></button>
+          <button class="button hero-secondary" type="button" data-action="exam-setup">模拟考试</button>
+        </div>
+      </div>
+    </section>
+    <section class="stats" id="stats" aria-label="学习统计"></section>
+    <section class="section" aria-labelledby="training-title">
+      <div class="section-heading training-heading"><h2 id="training-title">训练模式</h2><label class="select-wrapper">练习范围 <select id="book-select"></select></label></div>
+      <div class="mode-grid" id="mode-grid"></div>
+    </section>
+    <section class="section search-panel" aria-labelledby="search-title">
+      <div><h2 id="search-title">题库搜索</h2><p>可搜索题干或选项中的关键词</p></div>
+      <form id="search-form"><label class="sr-only" for="search-input">关键词</label><input id="search-input" type="search" maxlength="100" required placeholder="例如：个人剂量限值"><button class="button primary" type="submit">搜索</button></form>
+    </section>
+  </template>
+
+  <template id="quiz-template">
+    <div class="quiz-top">
+      <button class="text-button" type="button" data-action="home">← 返回首页</button>
+      <div class="quiz-top-actions"><span id="timer" class="timer" hidden></span><button class="button secondary compact" type="button" data-action="sheet">答题卡</button></div>
+    </div>
+    <div class="quiz-layout">
+      <div>
+        <div class="progress-info"><span id="mode-name"></span><span id="position"></span></div>
+        <progress id="progress"></progress>
+        <article class="question-card" id="question-card"></article>
+        <div class="quiz-controls" id="quiz-controls"></div>
+      </div>
+      <aside class="sheet-panel" aria-labelledby="sheet-heading"><h2 id="sheet-heading">答题卡</h2><div id="sheet-inline"></div></aside>
+    </div>
+  </template>
+</body>
+</html>
